@@ -1,0 +1,31 @@
+-- Create Database if not exists
+CREATE DATABASE IF NOT EXISTS securedoc;
+USE securedoc;
+
+-- Users Table
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Encryption Histories Table
+CREATE TABLE IF NOT EXISTS encryption_histories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    original_filename VARCHAR(255) NOT NULL,
+    stored_filename VARCHAR(255) NOT NULL,
+    file_size BIGINT NOT NULL,
+    mime_type VARCHAR(255) NOT NULL,
+    algorithm VARCHAR(50) NOT NULL DEFAULT 'AES-128',
+    mode VARCHAR(50) NOT NULL DEFAULT 'GCM',
+    operation VARCHAR(50) NOT NULL, -- ENCRYPT / DECRYPT
+    status VARCHAR(50) NOT NULL, -- SUCCESS / FAILED
+    error_message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
